@@ -1,0 +1,15 @@
+source_code,name,country,license,license_free,url
+taco,TACO - Tabela Brasileira de Composicao de Alimentos (NEPA/UNICAMP) 4a ed.,Brasil,Reproducao permitida com citacao da fonte,1,https://nepa.unicamp.br/publicacoes/
+tbca,TBCA - Tabela Brasileira de Composicao de Alimentos (FoRC/USP) v7.x,Brasil,CC BY-NC-ND (consulta gratuita; SEM redistribuicao/uso comercial),0,https://www.tbca.net.br/
+ibge_pof,IBGE - Tabela de Composicao (POF 2008-2009),Brasil,Dado publico (citar a fonte),1,https://biblioteca.ibge.gov.br/visualizacao/livros/liv50002.pdf
+usda_sr_legacy,USDA FoodData Central - SR Legacy,EUA,CC0 1.0 (dominio publico),1,https://fdc.nal.usda.gov/
+usda_foundation,USDA FoodData Central - Foundation Foods,EUA,CC0 1.0 (dominio publico),1,https://fdc.nal.usda.gov/
+usda_branded,USDA FoodData Central - Branded Foods,EUA,CC0 1.0 (dominio publico),1,https://fdc.nal.usda.gov/
+ciqual,CIQUAL - ANSES,Franca,Licenca Aberta Etalab / CC-BY,1,https://ciqual.anses.fr/
+cofid,CoFID - McCance & Widdowson (OHID),Reino Unido,Open Government Licence v3,1,https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid
+frida,Frida (DTU),Dinamarca,Gratuita com atribuicao obrigatoria,1,https://frida.fooddata.dk/
+cnf,Canadian Nutrient File,Canada,Dado de governo aberto (atribuicao),1,https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/nutrient-data/canadian-nutrient-file-about-us.html
+nuttab,Australian Food Composition Database (FSANZ),Australia,Licenca FSANZ gratuita (atribuicao),1,https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd
+openfoodfacts,Open Food Facts,Global,Open Database License (ODbL) - share-alike,1,https://world.openfoodfacts.org/data
+eurofir,EuroFIR FoodEXplorer,Europa,Proprietaria (membresia/pay-per-view),0,https://www.eurofir.org/
+nutritionix,Nutritionix (Syndigo),EUA,Proprietaria (assinatura paga),0,https://www.nutritionix.com/business/api

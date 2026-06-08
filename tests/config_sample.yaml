@@ -1,0 +1,56 @@
+# Config de TESTE (offline) usado com tests/make_sample_data.py.
+# Aponta para os arquivos sinteticos em data/raw/sample/ (isolados dos dados reais).
+raw_dir: data/raw
+db_path: data/output/sample.db
+export_dir: data/output/csv_sample
+
+sources:
+  usda_sr_legacy:
+    enabled: true
+    engine: relational
+    food_file: sample/usda_sr_legacy/food.csv
+    nutrient_file: sample/usda_sr_legacy/nutrient.csv
+    value_file: sample/usda_sr_legacy/food_nutrient.csv
+    default_data_type: analytic
+    columns:
+      food_id: fdc_id
+      food_name: description
+      food_group: food_category_id
+      food_datatype: data_type
+      nutrient_id: id
+      value_nutrient_id: nutrient_id
+      nutrient_name: nutrient_nbr
+      nutrient_unit: unit_name
+      value: amount
+
+  taco:
+    enabled: true
+    engine: wide
+    file: sample/taco/taco.csv
+    sep: ";"
+    default_data_type: analytic
+    columns:
+      food_id: "Número do Alimento"
+      food_name: "Descrição dos alimentos"
+      food_group: "Categoria do alimento"
+
+  openfoodfacts:
+    enabled: true
+    engine: wide
+    file: sample/off_sample.tsv
+    sep: "\t"
+    default_data_type: label
+    row_filter:
+      column: countries_tags
+      contains: brazil
+    columns:
+      food_id: code
+      food_name: product_name
+    units:
+      energy-kcal_100g: kcal
+      proteins_100g: g
+      fat_100g: g
+      carbohydrates_100g: g
+      sugars_100g: g
+      salt_100g: g
+      sodium_100g: g

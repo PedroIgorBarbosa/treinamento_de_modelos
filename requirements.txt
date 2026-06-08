@@ -1,0 +1,6 @@
+pandas>=2.0
+PyYAML>=6.0
+openpyxl>=3.1
+requests>=2.31
+# Opcional, recomendado para o dump gigante do Open Food Facts:
+# duckdb>=0.10

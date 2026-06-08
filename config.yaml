@@ -1,0 +1,171 @@
+# ============================================================================
+# Configuracao do pipeline de consolidacao de tabelas de composicao de alimentos
+# ----------------------------------------------------------------------------
+# - 'enabled: true/false' liga/desliga cada fonte.
+# - URLs do USDA mudam de NOME conforme a versao (a data no nome do arquivo).
+#   Confira o nome atual em https://fdc.nal.usda.gov/download-datasets e ajuste.
+# - Fontes pagas/nao-redistribuiveis (tbca, eurofir, nutritionix) ficam
+#   desligadas por padrao. IBGE/CIQUAL/CoFID/Frida/CNF/NUTTAB: ligue depois de
+#   conferir os cabecalhos do arquivo baixado contra o crosswalk.
+# ============================================================================
+
+raw_dir: data/raw
+db_path: data/output/food.db
+export_dir: data/output/csv
+
+sources:
+
+  # ----- USDA: nucleo analitico profundo + volume (CC0, livre) -----
+  usda_sr_legacy:
+    enabled: true
+    engine: relational
+    subdir: usda_sr_legacy
+    download_url: https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip
+    food_file: usda_sr_legacy/food.csv
+    nutrient_file: usda_sr_legacy/nutrient.csv
+    value_file: usda_sr_legacy/food_nutrient.csv
+    default_data_type: analytic
+    columns:
+      food_id: fdc_id
+      food_name: description
+      food_group: food_category_id
+      food_datatype: data_type
+      nutrient_id: id              # coluna do id no catalogo (nutrient.csv)
+      value_nutrient_id: nutrient_id  # coluna do id no arquivo de valores
+      nutrient_name: nutrient_nbr   # usamos o numero como chave do crosswalk
+      nutrient_unit: unit_name
+      value: amount
+
+  usda_foundation:
+    enabled: true
+    engine: relational
+    subdir: usda_foundation
+    download_url: https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_csv_2025-04.zip
+    food_file: usda_foundation/food.csv
+    nutrient_file: usda_foundation/nutrient.csv
+    value_file: usda_foundation/food_nutrient.csv
+    default_data_type: analytic
+    columns:
+      food_id: fdc_id
+      food_name: description
+      food_group: food_category_id
+      food_datatype: data_type
+      nutrient_id: id
+      value_nutrient_id: nutrient_id
+      nutrient_name: nutrient_nbr
+      nutrient_unit: unit_name
+      value: amount
+
+  # Branded = ~368 mil industrializados. Arquivo grande; ligue quando quiser.
+  usda_branded:
+    enabled: false
+    engine: relational
+    subdir: usda_branded
+    download_url: https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_branded_food_csv_2025-04.zip
+    food_file: usda_branded/food.csv
+    nutrient_file: usda_branded/nutrient.csv
+    value_file: usda_branded/food_nutrient.csv
+    default_data_type: label
+    columns:
+      food_id: fdc_id
+      food_name: description
+      food_group: food_category_id
+      food_datatype: data_type
+      nutrient_id: id
+      value_nutrient_id: nutrient_id
+      nutrient_name: nutrient_nbr
+      nutrient_unit: unit_name
+      value: amount
+
+  # ----- TACO (livre com citacao). CSV da 4a edicao 2011 (NEPA/UNICAMP). -----
+  # Arquivo semi-estruturado (sep ';', decimal ','), com 'Tr' para tracos e
+  # 'NA'/vazio para ausentes -> tratados pelo standardize.clean_number.
+  taco:
+    enabled: true
+    engine: wide
+    file: taco/taco.csv
+    sep: ";"
+    manual: true
+    manual_url: https://nepa.unicamp.br/taco/tabela.php
+    default_data_type: analytic
+    columns:
+      food_id: "Número do Alimento"
+      food_name: "Descrição dos alimentos"
+      food_group: "Categoria do alimento"
+
+  # ----- Open Food Facts (ODbL). Dump gigante (.gz); filtra so Brasil. -----
+  openfoodfacts:
+    enabled: false
+    engine: wide
+    file: en.openfoodfacts.org.products.csv.gz
+    download_url: https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz
+    sep: "\t"
+    chunksize: 200000
+    default_data_type: label
+    row_filter:
+      column: countries_tags
+      contains: brazil
+    columns:
+      food_id: code
+      food_name: product_name
+    units:
+      energy-kcal_100g: kcal
+      proteins_100g: g
+      fat_100g: g
+      carbohydrates_100g: g
+      sugars_100g: g
+      fiber_100g: g
+      saturated-fat_100g: g
+      trans-fat_100g: g
+      salt_100g: g
+      sodium_100g: g     # OFF guarda sodio em g -> convertido para mg
+
+  # ----- CIQUAL (CC-BY). Baixe o Excel e confira os cabecalhos FRANCESES. -----
+  ciqual:
+    enabled: false
+    engine: wide
+    file: ciqual/ciqual.xlsx
+    manual: true
+    manual_url: https://ciqual.anses.fr/
+    default_data_type: analytic
+    columns:
+      food_id: alim_code
+      food_name: alim_nom_fr
+      food_group: alim_grp_nom_fr
+
+  # ----- CoFID (OGL). Excel "McCance and Widdowson's". -----
+  cofid:
+    enabled: false
+    engine: wide
+    file: cofid/cofid.xlsx
+    manual: true
+    manual_url: https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid
+    default_data_type: analytic
+    columns:
+      food_id: "Food Code"
+      food_name: "Food Name"
+      food_group: "Group"
+
+  # ----- IBGE / POF (publico). PDF -> precisa de versao tabular. -----
+  ibge_pof:
+    enabled: false
+    engine: wide
+    file: ibge/ibge_pof.csv
+    manual: true
+    manual_url: https://biblioteca.ibge.gov.br/visualizacao/livros/liv50002.pdf
+    default_data_type: calculated
+    columns:
+      food_id: codigo
+      food_name: descricao
+
+  # ----- TBCA: NAO redistribuivel. Mantida desligada de proposito. -----
+  tbca:
+    enabled: false
+    engine: wide
+    file: tbca/tbca.csv
+    manual: true
+    manual_url: https://www.tbca.net.br/
+    default_data_type: analytic
+    columns:
+      food_id: codigo
+      food_name: alimento

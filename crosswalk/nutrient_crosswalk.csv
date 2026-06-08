@@ -1,0 +1,108 @@
+source_code,source_key,tagname
+# ---------- USDA FoodData Central (chave = nutrient_nbr, vale p/ SR/Foundation/Branded) ----------
+usda_sr_legacy,208,ENERC
+usda_sr_legacy,255,WATER
+usda_sr_legacy,203,PROT-
+usda_sr_legacy,204,FAT
+usda_sr_legacy,205,CHOCDF
+usda_sr_legacy,291,FIBTG
+usda_sr_legacy,269,SUGAR
+usda_sr_legacy,606,FASAT
+usda_sr_legacy,645,FAMS
+usda_sr_legacy,646,FAPU
+usda_sr_legacy,605,FATRN
+usda_sr_legacy,601,CHOLE
+usda_sr_legacy,307,NA
+usda_sr_legacy,306,K
+usda_sr_legacy,301,CA
+usda_sr_legacy,304,MG
+usda_sr_legacy,305,P
+usda_sr_legacy,303,FE
+usda_sr_legacy,309,ZN
+usda_sr_legacy,312,CU
+usda_sr_legacy,315,MN
+usda_sr_legacy,317,SE
+usda_sr_legacy,320,VITA_RAE
+usda_sr_legacy,401,VITC
+usda_sr_legacy,404,THIA
+usda_sr_legacy,405,RIBF
+usda_sr_legacy,406,NIA
+usda_sr_legacy,415,VITB6A
+usda_sr_legacy,417,FOL
+usda_sr_legacy,418,VITB12
+usda_sr_legacy,328,VITD
+usda_sr_legacy,323,VITE
+usda_sr_legacy,430,VITK
+usda_sr_legacy,207,ASH
+# (Foundation e Branded usam os mesmos numeros; duplicado abaixo p/ clareza)
+usda_foundation,208,ENERC
+usda_foundation,203,PROT-
+usda_foundation,204,FAT
+usda_foundation,205,CHOCDF
+usda_foundation,291,FIBTG
+usda_foundation,269,SUGAR
+usda_foundation,606,FASAT
+usda_foundation,307,NA
+usda_foundation,301,CA
+usda_foundation,303,FE
+usda_foundation,306,K
+usda_foundation,401,VITC
+usda_branded,208,ENERC
+usda_branded,203,PROT-
+usda_branded,204,FAT
+usda_branded,205,CHOCDF
+usda_branded,291,FIBTG
+usda_branded,269,SUGAR
+usda_branded,606,FASAT
+usda_branded,605,FATRN
+usda_branded,601,CHOLE
+usda_branded,307,NA
+# ---------- TACO 4a ed. (chave = cabecalho EXATO da coluna do CSV NEPA/UNICAMP) ----------
+# Nao mapeados de proposito: 'Energia (kJ)' (usamos kcal), 'Retinol (mcg)' e
+# 'RE (mcg)' (usamos a vitamina A em RAE, padrao moderno -> VITA_RAE).
+taco,Umidade (%),WATER
+taco,Energia (kcal),ENERC
+taco,Proteína (g),PROT-
+taco,Lipídeos (g),FAT
+taco,Colesterol (mg),CHOLE
+taco,Carboidrato (g),CHOCDF
+taco,Fibra Alimentar (g),FIBTG
+taco,Cinzas (g),ASH
+taco,Cálcio (mg),CA
+taco,Magnésio (mg),MG
+taco,Manganês (mg),MN
+taco,Fósforo (mg),P
+taco,Ferro (mg),FE
+taco,Sódio (mg),NA
+taco,Potássio (mg),K
+taco,Cobre (mg),CU
+taco,Zinco (mg),ZN
+taco,RAE (mcg),VITA_RAE
+taco,Tiamina (mg),THIA
+taco,Riboflavina (mg),RIBF
+taco,Piridoxina (mg),VITB6A
+taco,Niacina (mg),NIA
+taco,Vitamina C (mg),VITC
+# ---------- Open Food Facts (chave = cabecalho *_100g) ----------
+openfoodfacts,energy-kcal_100g,ENERC
+openfoodfacts,proteins_100g,PROT-
+openfoodfacts,fat_100g,FAT
+openfoodfacts,carbohydrates_100g,CHOCDF
+openfoodfacts,sugars_100g,SUGAR
+openfoodfacts,fiber_100g,FIBTG
+openfoodfacts,saturated-fat_100g,FASAT
+openfoodfacts,trans-fat_100g,FATRN
+openfoodfacts,salt_100g,NACL
+openfoodfacts,sodium_100g,NA
+# ---------- CIQUAL (chave = cabecalho FRANCES; VERIFIQUE no arquivo baixado) ----------
+ciqual,Energie Reglement UE N 1169/2011 (kcal/100 g),ENERC
+ciqual,Proteines N x facteur de Jones (g/100 g),PROT-
+ciqual,Lipides (g/100 g),FAT
+ciqual,Glucides (g/100 g),CHOCDF
+ciqual,Fibres alimentaires (g/100 g),FIBTG
+ciqual,Sucres (g/100 g),SUGAR
+ciqual,AG satures (g/100 g),FASAT
+ciqual,Sodium (mg/100 g),NA
+ciqual,Calcium (mg/100 g),CA
+ciqual,Fer (mg/100 g),FE
+ciqual,Vitamine C (mg/100 g),VITC

@@ -1,0 +1,36 @@
+tagname,name,unit
+ENERC,Energia,kcal
+WATER,Agua,g
+PROT-,Proteina,g
+FAT,Lipidios totais,g
+CHOCDF,Carboidrato total,g
+FIBTG,Fibra alimentar total,g
+SUGAR,Acucares totais,g
+FASAT,Acidos graxos saturados,g
+FAMS,Acidos graxos monoinsaturados,g
+FAPU,Acidos graxos poli-insaturados,g
+FATRN,Acidos graxos trans,g
+CHOLE,Colesterol,mg
+NA,Sodio,mg
+NACL,Sal (cloreto de sodio),g
+K,Potassio,mg
+CA,Calcio,mg
+MG,Magnesio,mg
+P,Fosforo,mg
+FE,Ferro,mg
+ZN,Zinco,mg
+CU,Cobre,mg
+MN,Manganes,mg
+SE,Selenio,ug
+VITA_RAE,Vitamina A (RAE),ug
+VITC,Vitamina C,mg
+THIA,Tiamina (B1),mg
+RIBF,Riboflavina (B2),mg
+NIA,Niacina (B3),mg
+VITB6A,Vitamina B6,mg
+FOL,Folato total,ug
+VITB12,Vitamina B12,ug
+VITD,Vitamina D,ug
+VITE,Vitamina E (alfa-tocoferol),mg
+VITK,Vitamina K,ug
+ASH,Cinzas,g

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/*
+data/output/*
+!data/raw/.gitkeep
+!data/output/.gitkeep
+# TACO bruto e pequeno (~80 KB): versionado p/ reprodutibilidade offline.
+# Os dumps grandes da USDA (data/raw/usda_sr_legacy/) seguem ignorados ->
+# regenere com: bash scripts/fetch_sources.sh
+!data/raw/taco
+
