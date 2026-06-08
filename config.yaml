@@ -36,6 +36,9 @@ sources:
       nutrient_unit: unit_name
       value: amount
 
+  # LIGADO. Obs.: host fdc.nal.usda.gov BLOQUEADO neste ambiente e sem espelho
+  # no GitHub -> dados nao baixados aqui. Com egresso aberto:
+  # python -m src.pipeline download --only usda_foundation && python -m src.pipeline build
   usda_foundation:
     enabled: true
     engine: relational
@@ -94,8 +97,11 @@ sources:
       food_group: "Categoria do alimento"
 
   # ----- Open Food Facts (ODbL). Dump gigante (.gz); filtra so Brasil. -----
+  # LIGADO. Obs.: o host static.openfoodfacts.org esta BLOQUEADO neste ambiente
+  # (politica de rede) e nao ha espelho no GitHub -> os dados nao sao baixados
+  # aqui. Onde houver egresso aberto: python -m src.pipeline download --only openfoodfacts
   openfoodfacts:
-    enabled: false
+    enabled: true
     engine: wide
     file: en.openfoodfacts.org.products.csv.gz
     download_url: https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz

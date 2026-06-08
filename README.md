@@ -20,6 +20,8 @@ A tabela consolidada já está pronta em **[`tabela_nutricional/`](tabela_nutric
 
 Arquivo principal: **`tabela_nutricional/tabela_nutricional_completa.csv`**
 (1 linha por alimento, colunas de nutriente com nome e unidade em português).
+Os **nomes dos alimentos da USDA foram traduzidos para o português**
+(coluna `alimento`; o original em inglês fica em `alimento_original`).
 
 ### Como os dados foram obtidos (restrição de rede)
 
@@ -40,6 +42,20 @@ de unidades, fusão e exportação) roda **sem nenhuma alteração** — só a a
 dos dados muda. Onde houver egresso aberto, `python -m src.pipeline download`
 baixa direto das fontes oficiais.
 
+**`openfoodfacts` (Brasil) e `usda_foundation`** estão **habilitadas** no
+`config.yaml`, mas seus hosts oficiais também estão bloqueados aqui e não têm
+espelho no GitHub — então não entram nesta versão da tabela. Ficam prontas para
+ingerir onde houver egresso aberto (`python -m src.pipeline download`).
+
+### Tradução dos nomes (USDA EN→PT)
+
+`scripts/translate_usda.py` traduz os nomes da USDA com uma estratégia híbrida:
+**glossário do domínio** (substantivos de alimentos, métodos de preparo, cortes,
+descritores) com prioridade + **modelo offline** Argos en→pt (via `ctranslate2`)
+como fallback; marcas são preservadas. O resultado fica em
+`crosswalk/usda_name_pt.csv` (versionado), então a tabela é reproduzível **sem**
+baixar o modelo de 70 MB.
+
 ### Reproduzir do zero
 
 ```bash
@@ -47,6 +63,8 @@ pip install -r requirements.txt
 bash scripts/fetch_sources.sh                                   # baixa + prepara data/raw/
 python -m src.pipeline build  --config config.yaml --only taco,usda_sr_legacy
 python -m src.pipeline export --config config.yaml             # -> data/output/csv/
+bash scripts/fetch_translation_model.sh                        # modelo en→pt (opcional)
+python scripts/translate_usda.py --model en_pt_model           # -> crosswalk/usda_name_pt.csv
 python scripts/export_friendly.py                              # -> tabela_nutricional/ (PT-BR)
 ```
 

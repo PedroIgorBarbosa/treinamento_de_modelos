@@ -4,3 +4,6 @@ openpyxl>=3.1
 requests>=2.31
 # Opcional, recomendado para o dump gigante do Open Food Facts:
 # duckdb>=0.10
+# Opcional, SO para RE-traduzir os nomes da USDA (a tabela ja vem em PT):
+# ctranslate2>=4.0
+# sentencepiece>=0.2
